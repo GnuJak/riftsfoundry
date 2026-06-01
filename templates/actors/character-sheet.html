@@ -1,0 +1,446 @@
+<!-- Rifts Character Sheet Template -->
+<section class="sheet-tabs tabs" data-group="primary">
+  <a class="item" data-tab="attributes">Attributes</a>
+  <a class="item" data-tab="combat">Combat</a>
+  <a class="item" data-tab="health">Health</a>
+  <a class="item" data-tab="skills">Skills</a>
+  <a class="item" data-tab="spells">Spells</a>
+  <a class="item" data-tab="psionics">Psionics</a>
+  <a class="item" data-tab="gear">Gear</a>
+  <a class="item" data-tab="notes">Notes</a>
+</section>
+
+<div class="sheet-body">
+  <!-- Attributes Tab -->
+  <div class="tab attributes" data-tab="attributes">
+    <div class="section-header">Character Information</div>
+    <div class="char-info-grid">
+      <div class="char-info-field">
+        <label>Name</label>
+        <input type="text" name="name" value="{{actor.name}}" placeholder="Character Name" />
+      </div>
+      <div class="char-info-field">
+        <label>O.C.C.</label>
+        <input type="text" name="system.occ.name" value="{{system.occ.name}}" placeholder="Occupational Character Class" />
+      </div>
+      <div class="char-info-field">
+        <label>O.C.C. Level</label>
+        <input type="number" name="system.occ.level" value="{{system.occ.level}}" min="1" />
+      </div>
+      <div class="char-info-field">
+        <label>Experience</label>
+        <input type="number" name="system.occ.experience" value="{{system.occ.experience}}" min="0" />
+        / <input type="number" name="system.occ.experienceMax" value="{{system.occ.experienceMax}}" min="0" style="width:60px" />
+      </div>
+    </div>
+
+    <div class="section-header">The Eight Attributes</div>
+    <div class="attributes-grid">
+      {{#each RIFTS_ATTRIBUTES as |attr key|}}
+      <div class="attribute-card {{attr.group}}">
+        <div class="attr-header">
+          <span class="attr-name">{{attr.name}}</span>
+          <button class="roll-attribute" data-attr="{{key}}" title="Roll {{attr.name}}">🎲</button>
+        </div>
+        <input type="number" name="system.attributes.{{key}}" value="{{(lookup ../system.attributes key)}}" min="1" max="99" class="attr-value" />
+        <div class="attr-label">{{attr.label}}</div>
+        {{#if (lookup ../bonuses (concat key "Bonus"))}}
+        <div class="attr-bonus">+{{lookup ../bonuses (concat key "Bonus")}}</div>
+        {{/if}}
+      </div>
+      {{/each}}
+    </div>
+
+    <div class="section-header">Checks</div>
+    <div class="checks-grid">
+      <div class="check-card">
+        <label>Perception</label>
+        <input type="number" name="system.perception" value="{{system.perception}}" min="0" max="100" />
+        <button class="roll-perception" title="Roll Perception">🎲</button>
+      </div>
+      <div class="check-card">
+        <label>Bio-Matrix</label>
+        <input type="number" name="system.bioMatrix" value="{{system.bioMatrix}}" min="0" max="100" />
+        <button class="roll-bio-matrix" title="Roll Bio-Matrix">🎲</button>
+      </div>
+      <div class="check-card">
+        <label>Aura Sensing</label>
+        <input type="number" name="system.auraSensing" value="{{system.auraSensing}}" min="0" max="100" />
+        <button class="roll-aura-sensing" title="Roll Aura Sensing">🎲</button>
+      </div>
+    </div>
+
+    <div class="section-header">Hand-to-Hand Combat</div>
+    <div class="h2h-grid">
+      <div class="h2h-field">
+        <label>Type</label>
+        <select name="system.h2h.type">
+          <option value="none" {{#eq system.h2h.type "none"}}selected{{/eq}}>None</option>
+          <option value="basic" {{#eq system.h2h.type "basic"}}selected{{/eq}}>Hand to Hand: Basic</option>
+          <option value="expert" {{#eq system.h2h.type "expert"}}selected{{/eq}}>Hand to Hand: Expert</option>
+          <option value="martialArts" {{#eq system.h2h.type "martialArts"}}selected{{/eq}}>Hand to Hand: Martial Arts</option>
+          <option value="assassin" {{#eq system.h2h.type "assassin"}}selected{{/eq}}>Hand to Hand: Assassin</option>
+          <option value="commando" {{#eq system.h2h.type "commando"}}selected{{/eq}}>Hand to Hand: Commando</option>
+        </select>
+      </div>
+      <div class="h2h-field">
+        <label>Level</label>
+        <input type="number" name="system.h2h.level" value="{{system.h2h.level}}" min="0" max="15" />
+      </div>
+    </div>
+
+    <div class="section-header">Magic</div>
+    <div class="magic-grid">
+      <div class="magic-field">
+        <label>Type</label>
+        <select name="system.magic.type">
+          <option value="none" {{#eq system.magic.type "none"}}selected{{/eq}}>None</option>
+          <option value="wizard" {{#eq system.magic.type "wizard"}}selected{{/eq}}>Wizard</option>
+          <option value="technoWizard" {{#eq system.magic.type "technoWizard"}}selected{{/eq}}>Techno-Wizard</option>
+          <option value="fusionist" {{#eq system.magic.type "fusionist"}}selected{{/eq}}>Fusionist</option>
+          <option value="battleMagus" {{#eq system.magic.type "battleMagus"}}selected{{/eq}}>Battle Magus</option>
+          <option value="shaman" {{#eq system.magic.type "shaman"}}selected{{/eq}}>Shaman</option>
+          <option value="cleric" {{#eq system.magic.type "cleric"}}selected{{/eq}}>Cleric</option>
+          <option value="elementalFusionist" {{#eq system.magic.type "elementalFusionist"}}selected{{/eq}}>Elemental Fusionist</option>
+          <option value="leyLineWalker" {{#eq system.magic.type "leyLineWalker"}}selected{{/eq}}>Ley Line Walker</option>
+        </select>
+      </div>
+      <div class="magic-field">
+        <label>Level</label>
+        <input type="number" name="system.magic.level" value="{{system.magic.level}}" min="0" />
+      </div>
+    </div>
+
+    <div class="section-header">Psionics</div>
+    <div class="psionics-grid">
+      <div class="psionics-field">
+        <label>Type</label>
+        <select name="system.psionics.type">
+          <option value="none" {{#eq system.psionics.type "none"}}selected{{/eq}}>None</option>
+          <option value="minor" {{#eq system.psionics.type "minor"}}selected{{/eq}}>Minor Psychic</option>
+          <option value="major" {{#eq system.psionics.type "major"}}selected{{/eq}}>Major Psychic</option>
+          <option value="psiStalker" {{#eq system.psionics.type "psiStalker"}}selected{{/eq}}>Psi-Stalker</option>
+          <option value="mindMelter" {{#eq system.psionics.type "mindMelter"}}selected{{/eq}}>Mind Melter</option>
+          <option value="burster" {{#eq system.psionics.type "burster"}}selected{{/eq}}>Burster</option>
+          <option value="dogBoy" {{#eq system.psionics.type "dogBoy"}}selected{{/eq}}>Dog Boy</option>
+        </select>
+      </div>
+      <div class="psionics-field">
+        <label>Level</label>
+        <input type="number" name="system.psionics.level" value="{{system.psionics.level}}" min="0" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Combat Tab -->
+  <div class="tab combat" data-tab="combat">
+    <div class="section-header">Combat Statistics</div>
+    <div class="combat-stats-grid">
+      <div class="stat-card">
+        <label>Initiative</label>
+        <input type="number" name="system.combat.initiative" value="{{system.combat.initiative}}" />
+        <div class="stat-total">Total: {{combatStats.initiative}}</div>
+      </div>
+      <div class="stat-card">
+        <label>Strike</label>
+        <input type="number" name="system.combat.strike" value="{{system.combat.strike}}" />
+        <div class="stat-total">Total: {{combatStats.strike}}</div>
+      </div>
+      <div class="stat-card">
+        <label>Parry</label>
+        <input type="number" name="system.combat.parry" value="{{system.combat.parry}}" />
+        <div class="stat-total">Total: {{combatStats.parry}}</div>
+      </div>
+      <div class="stat-card">
+        <label>Dodge</label>
+        <input type="number" name="system.combat.dodge" value="{{system.combat.dodge}}" />
+        <div class="stat-total">Total: {{combatStats.dodge}}</div>
+      </div>
+      <div class="stat-card">
+        <label>Disarm</label>
+        <input type="number" name="system.combat.disarm" value="{{system.combat.disarm}}" />
+      </div>
+      <div class="stat-card">
+        <label>Pull Punch</label>
+        <input type="number" name="system.combat.pullPunch" value="{{system.combat.pullPunch}}" />
+      </div>
+      <div class="stat-card">
+        <label>Roll With Impact</label>
+        <input type="number" name="system.combat.rollWithImpact" value="{{system.combat.rollWithImpact}}" />
+      </div>
+      <div class="stat-card">
+        <label>Entangle</label>
+        <input type="number" name="system.combat.entangle" value="{{system.combat.entangle}}" />
+      </div>
+      <div class="stat-card">
+        <label>Attacks/Melee</label>
+        <input type="number" name="system.combat.attacksPerMelee" value="{{system.combat.attacksPerMelee}}" min="1" />
+        <div class="stat-total">Total: {{combatStats.attacksPerMelee}}</div>
+      </div>
+    </div>
+
+    <div class="section-header">Saving Throws</div>
+    <div class="saves-grid">
+      <div class="save-card">
+        <label>Coma/Death</label>
+        <input type="number" name="system.saves.comaDeath" value="{{system.saves.comaDeath}}" />
+      </div>
+      <div class="save-card">
+        <label>Disease</label>
+        <input type="number" name="system.saves.disease" value="{{system.saves.disease}}" />
+      </div>
+      <div class="save-card">
+        <label>Poison (Lethal)</label>
+        <input type="number" name="system.saves.poisonLethal" value="{{system.saves.poisonLethal}}" />
+      </div>
+      <div class="save-card">
+        <label>Poison (Non-Lethal)</label>
+        <input type="number" name="system.saves.poisonNonLethal" value="{{system.saves.poisonNonLethal}}" />
+      </div>
+      <div class="save-card">
+        <label>Drugs</label>
+        <input type="number" name="system.saves.drugs" value="{{system.saves.drugs}}" />
+      </div>
+      <div class="save-card">
+        <label>Insanity</label>
+        <input type="number" name="system.saves.insanity" value="{{system.saves.insanity}}" />
+      </div>
+      <div class="save-card">
+        <label>Curses</label>
+        <input type="number" name="system.saves.curses" value="{{system.saves.curses}}" />
+      </div>
+      <div class="save-card">
+        <label>Magic</label>
+        <input type="number" name="system.saves.magic" value="{{system.saves.magic}}" />
+      </div>
+      <div class="save-card">
+        <label>Horror Factor</label>
+        <input type="number" name="system.saves.horrorFactor" value="{{system.saves.horrorFactor}}" />
+      </div>
+    </div>
+
+    <div class="section-header">Combat Moves</div>
+    <div class="moves-list">
+      {{#each combatStats.moves as |move|}}
+      <span class="move-tag">{{move}}</span>
+      {{/each}}
+      {{#if (eq combatStats.moves.length 0)}}
+      <p class="no-moves">No combat moves yet. Select a Hand-to-Hand skill.</p>
+      {{/if}}
+    </div>
+  </div>
+
+  <!-- Health Tab -->
+  <div class="tab health" data-tab="health">
+    <div class="section-header">Health & Energy</div>
+    <div class="health-grid">
+      <div class="health-card sdc">
+        <div class="health-header">
+          <label>S.D.C.</label>
+          <button class="heal-sdc" title="Heal 1 SDC">+</button>
+        </div>
+        <div class="health-values">
+          <input type="number" name="system.health.sdc" value="{{system.health.sdc}}" min="0" />
+          <span>/</span>
+          <input type="number" name="system.health.sdcMax" value="{{system.health.sdcMax}}" min="0" />
+        </div>
+        <div class="health-label">Structural Damage Capacity</div>
+      </div>
+
+      <div class="health-card hp">
+        <div class="health-header">
+          <label>Hit Points</label>
+          <button class="heal-hp" title="Heal 1 HP">+</button>
+        </div>
+        <div class="health-values">
+          <input type="number" name="system.health.hp" value="{{system.health.hp}}" min="0" />
+          <span>/</span>
+          <input type="number" name="system.health.hpMax" value="{{system.health.hpMax}}" min="0" />
+        </div>
+        <div class="health-label">Hit Points</div>
+      </div>
+
+      <div class="health-card mdc">
+        <div class="health-header">
+          <label>M.D.C.</label>
+          <button class="heal-mdc" title="Heal 1 MDC">+</button>
+        </div>
+        <div class="health-values">
+          <input type="number" name="system.health.mdc" value="{{system.health.mdc}}" min="0" />
+          <span>/</span>
+          <input type="number" name="system.health.mdcMax" value="{{system.health.mdcMax}}" min="0" />
+        </div>
+        <div class="health-label">Mega Damage Capacity</div>
+      </div>
+
+      <div class="health-card ppe">
+        <div class="health-header">
+          <label>P.P.E.</label>
+          <button class="restore-ppe" title="Restore PPE">↻</button>
+        </div>
+        <div class="health-values">
+          <input type="number" name="system.energy.ppe" value="{{system.energy.ppe}}" min="0" />
+          <span>/</span>
+          <input type="number" name="system.energy.ppeMax" value="{{system.energy.ppeMax}}" min="0" />
+        </div>
+        <div class="health-label">Potential Psychic Energy</div>
+      </div>
+
+      <div class="health-card isp">
+        <div class="health-header">
+          <label>I.S.P.</label>
+          <button class="restore-isp" title="Restore ISP">↻</button>
+        </div>
+        <div class="health-values">
+          <input type="number" name="system.energy.isp" value="{{system.energy.isp}}" min="0" />
+          <span>/</span>
+          <input type="number" name="system.energy.ispMax" value="{{system.energy.ispMax}}" min="0" />
+        </div>
+        <div class="health-label">Inner Strength Points</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills Tab -->
+  <div class="tab skills" data-tab="skills">
+    <div class="section-header">Skills</div>
+    <div class="items-list">
+      {{#each skills as |skill|}}
+      <div class="item-card skill-item">
+        <div class="item-header">
+          <span class="item-name">{{skill.name}}</span>
+          <span class="item-category">{{skill.system.skill.category}}</span>
+        </div>
+        <div class="item-stats">
+          <span>{{skill.system.skill.percentage}}%</span>
+          <span>{{skill.system.skill.attribute}}</span>
+        </div>
+      </div>
+      {{/each}}
+      {{#if (eq skills.length 0)}}
+      <p class="no-items">No skills added yet.</p>
+      {{/if}}
+    </div>
+  </div>
+
+  <!-- Spells Tab -->
+  <div class="tab spells" data-tab="spells">
+    <div class="section-header">Spells</div>
+    <div class="items-list">
+      {{#each spells as |spell|}}
+      <div class="item-card spell-item">
+        <div class="item-header">
+          <span class="item-name">{{spell.name}}</span>
+          <span class="item-level">Lv.{{spell.system.spell.level}}</span>
+        </div>
+        <div class="item-stats">
+          <span>{{spell.system.spell.school}}</span>
+          <span>{{spell.system.spell.ppeCost}} PPE</span>
+        </div>
+      </div>
+      {{/each}}
+      {{#if (eq spells.length 0)}}
+      <p class="no-items">No spells added yet.</p>
+      {{/if}}
+    </div>
+  </div>
+
+  <!-- Psionics Tab -->
+  <div class="tab psionics" data-tab="psionics">
+    <div class="section-header">Psychic Powers</div>
+    <div class="items-list">
+      {{#each psychicPowers as |power|}}
+      <div class="item-card psychic-item">
+        <div class="item-header">
+          <span class="item-name">{{power.name}}</span>
+          <span class="item-level">Lv.{{power.system.psychicpower.level}}</span>
+        </div>
+        <div class="item-stats">
+          <span>{{power.system.psychicpower.school}}</span>
+          <span>{{power.system.psychicpower.ispCost}} ISP</span>
+        </div>
+      </div>
+      {{/each}}
+      {{#if (eq psychicPowers.length 0)}}
+      <p class="no-items">No psychic powers added yet.</p>
+      {{/if}}
+    </div>
+  </div>
+
+  <!-- Gear Tab -->
+  <div class="tab gear" data-tab="gear">
+    <div class="section-header">Weapons</div>
+    <div class="items-list">
+      {{#each weapons as |weapon|}}
+      <div class="item-card weapon-item">
+        <div class="item-header">
+          <span class="item-name">{{weapon.name}}</span>
+          <span class="item-type">{{weapon.system.weapon.type}}</span>
+        </div>
+        <div class="item-stats">
+          <span>{{weapon.system.weapon.damage}} {{weapon.system.weapon.damageType}}</span>
+          <span>Strk:{{weapon.system.weapon.strikeBonus}}</span>
+        </div>
+      </div>
+      {{/each}}
+      {{#if (eq weapons.length 0)}}
+      <p class="no-items">No weapons added yet.</p>
+      {{/if}}
+    </div>
+
+    <div class="section-header">Armor</div>
+    <div class="items-list">
+      {{#each armor as |arm|}}
+      <div class="item-card armor-item">
+        <div class="item-header">
+          <span class="item-name">{{arm.name}}</span>
+          <span class="item-type">{{arm.system.armor.type}}</span>
+        </div>
+        <div class="item-stats">
+          <span>{{arm.system.armor.sdc}} SDC</span>
+          <span>{{arm.system.armor.mdc}} MDC</span>
+        </div>
+      </div>
+      {{/each}}
+      {{#if (eq armor.length 0)}}
+      <p class="no-items">No armor added yet.</p>
+      {{/if}}
+    </div>
+
+    <div class="section-header">Equipment</div>
+    <div class="items-list">
+      {{#each equipment as |item|}}
+      <div class="item-card equipment-item">
+        <div class="item-header">
+          <span class="item-name">{{item.name}}</span>
+          <span class="item-quantity">x{{item.system.equipment.quantity}}</span>
+        </div>
+      </div>
+      {{/each}}
+      {{#if (eq equipment.length 0)}}
+      <p class="no-items">No equipment added yet.</p>
+      {{/if}}
+    </div>
+
+    <div class="section-header">Magic Items</div>
+    <div class="items-list">
+      {{#each magicItems as |item|}}
+      <div class="item-card magic-item">
+        <div class="item-header">
+          <span class="item-name">{{item.name}}</span>
+          <span class="item-charges">{{item.system.magicitem.charges}}/{{item.system.magicitem.chargesMax}}</span>
+        </div>
+      </div>
+      {{/each}}
+      {{#if (eq magicItems.length 0)}}
+      <p class="no-items">No magic items added yet.</p>
+      {{/if}}
+    </div>
+  </div>
+
+  <!-- Notes Tab -->
+  <div class="tab notes" data-tab="notes">
+    <div class="section-header">Notes</div>
+    <textarea name="system.notes" placeholder="Character notes, backstory, etc.">{{system.notes}}</textarea>
+  </div>
+</div>

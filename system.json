@@ -1,0 +1,36 @@
+{
+  "name": "rifts",
+  "title": "Rifts Ultimate Edition",
+  "description": "A Foundry VTT system for Rifts Ultimate Edition.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Rifts Developer",
+      "flags": {}
+    }
+  ],
+  "esmodules": ["system/rifts.mjs"],
+  "styles": ["css/rifts.css"],
+  "packs": [],
+  "packFolders": [],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json",
+      "flags": {}
+    }
+  ],
+  "gridDistance": 1,
+  "gridUnits": "ft",
+  "primaryTokenAttribute": "health.hp",
+  "secondaryTokenAttribute": "energy.ppe",
+  "init": {
+    "formula": "1d100",
+    "attribute": "combat.initiative"
+  }
+}
