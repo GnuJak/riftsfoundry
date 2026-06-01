@@ -1,0 +1,726 @@
+/* Rifts Ultimate Edition - Foundry VTT System Styles */
+
+/* ====================
+   Variables
+   ==================== */
+:root {
+  --rifts-primary: #1a1a2e;
+  --rifts-secondary: #16213e;
+  --rifts-accent: #e94560;
+  --rifts-accent-hover: #ff6b6b;
+  --rifts-text: #eaeaea;
+  --rifts-text-dim: #a0a0a0;
+  --rifts-border: #2a2a4a;
+  --rifts-card-bg: #0f0f23;
+  --rifts-input-bg: #1a1a3e;
+  --rifts-success: #00d26a;
+  --rifts-fail: #ff4757;
+  --rifts-critical: #ffd700;
+  --rifts-sdc-color: #4ecdc4;
+  --rifts-hp-color: #ff6b6b;
+  --rifts-mdc-color: #a855f7;
+  --rifts-ppe-color: #60a5fa;
+  --rifts-isp-color: #f472b6;
+  --rifts-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ====================
+   Sheet Container
+   ==================== */
+.rifts.sheet,
+.rifts.actor-sheet,
+.rifts.item-sheet {
+  font-family: var(--rifts-font);
+  color: var(--rifts-text);
+  background: var(--rifts-primary);
+  border: 2px solid var(--rifts-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rifts .sheet-tabs {
+  background: var(--rifts-secondary);
+  border-bottom: 2px solid var(--rifts-border);
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.rifts .sheet-tabs .item {
+  color: var(--rifts-text-dim);
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.rifts .sheet-tabs .item:hover {
+  color: var(--rifts-text);
+  background: rgba(233, 69, 96, 0.1);
+}
+
+.rifts .sheet-tabs .item.active {
+  color: var(--rifts-accent);
+  border-bottom-color: var(--rifts-accent);
+}
+
+.rifts .sheet-body {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+/* ====================
+   Section Headers
+   ==================== */
+.rifts .section-header {
+  color: var(--rifts-accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 20px 0 12px 0;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--rifts-border);
+}
+
+.rifts .section-header:first-child {
+  margin-top: 0;
+}
+
+/* ====================
+   Attributes Grid
+   ==================== */
+.rifts .attributes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.rifts .attribute-card {
+  background: var(--rifts-card-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.rifts .attribute-card:hover {
+  border-color: var(--rifts-accent);
+}
+
+.rifts .attribute-card .attr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.rifts .attribute-card .attr-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--rifts-text);
+}
+
+.rifts .attribute-card .attr-value {
+  width: 60px;
+  height: 40px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: var(--rifts-input-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 4px;
+  color: var(--rifts-text);
+  margin: 8px 0;
+}
+
+.rifts .attribute-card .attr-label {
+  font-size: 0.7rem;
+  color: var(--rifts-text-dim);
+  text-transform: uppercase;
+}
+
+.rifts .attribute-card .attr-bonus {
+  font-size: 0.8rem;
+  color: var(--rifts-success);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.rifts .attribute-card .roll-attribute {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: transform 0.2s;
+}
+
+.rifts .attribute-card .roll-attribute:hover {
+  transform: scale(1.2);
+}
+
+/* ====================
+   Health Grid
+   ==================== */
+.rifts .health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.rifts .health-card {
+  background: var(--rifts-card-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 6px;
+  padding: 16px;
+  text-align: center;
+}
+
+.rifts .health-card.sdc { border-left: 4px solid var(--rifts-sdc-color); }
+.rifts .health-card.hp { border-left: 4px solid var(--rifts-hp-color); }
+.rifts .health-card.mdc { border-left: 4px solid var(--rifts-mdc-color); }
+.rifts .health-card.ppe { border-left: 4px solid var(--rifts-ppe-color); }
+.rifts .health-card.isp { border-left: 4px solid var(--rifts-isp-color); }
+
+.rifts .health-card .health-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.rifts .health-card .health-header label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--rifts-text);
+}
+
+.rifts .health-card .health-header button {
+  background: var(--rifts-success);
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.rifts .health-card .health-header button:hover {
+  background: var(--rifts-accent);
+}
+
+.rifts .health-card .health-values {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.rifts .health-card .health-values input {
+  width: 70px;
+  height: 36px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: var(--rifts-input-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 4px;
+  color: var(--rifts-text);
+}
+
+.rifts .health-card .health-values span {
+  color: var(--rifts-text-dim);
+  font-weight: 600;
+}
+
+.rifts .health-card .health-label {
+  font-size: 0.7rem;
+  color: var(--rifts-text-dim);
+  text-transform: uppercase;
+}
+
+/* ====================
+   Combat Stats
+   ==================== */
+.rifts .combat-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.rifts .stat-card {
+  background: var(--rifts-card-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+}
+
+.rifts .stat-card label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--rifts-text-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.rifts .stat-card input {
+  width: 60px;
+  height: 36px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: var(--rifts-input-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 4px;
+  color: var(--rifts-text);
+}
+
+.rifts .stat-card .stat-total {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--rifts-success);
+  font-weight: 600;
+}
+
+/* ====================
+   Saving Throws
+   ==================== */
+.rifts .saves-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.rifts .save-card {
+  background: var(--rifts-card-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 6px;
+  padding: 10px;
+  text-align: center;
+}
+
+.rifts .save-card label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--rifts-text-dim);
+  margin-bottom: 6px;
+}
+
+.rifts .save-card input {
+  width: 50px;
+  height: 30px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  background: var(--rifts-input-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 4px;
+  color: var(--rifts-text);
+}
+
+/* ====================
+   Checks Grid
+   ==================== */
+.rifts .checks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.rifts .check-card {
+  background: var(--rifts-card-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+}
+
+.rifts .check-card label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--rifts-text-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.rifts .check-card input {
+  width: 60px;
+  height: 36px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: var(--rifts-input-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 4px;
+  color: var(--rifts-text);
+  margin-bottom: 8px;
+}
+
+.rifts .check-card button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: transform 0.2s;
+}
+
+.rifts .check-card button:hover {
+  transform: scale(1.2);
+}
+
+/* ====================
+   H2H, Magic, Psionics
+   ==================== */
+.rifts .h2h-grid,
+.rifts .magic-grid,
+.rifts .psionics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.rifts .h2h-field,
+.rifts .magic-field,
+.rifts .psionics-field {
+  background: var(--rifts-card-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.rifts .h2h-field label,
+.rifts .magic-field label,
+.rifts .psionics-field label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--rifts-text-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* ====================
+   Combat Moves
+   ==================== */
+.rifts .moves-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rifts .move-tag {
+  background: var(--rifts-accent);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.rifts .no-moves,
+.rifts .no-items {
+  color: var(--rifts-text-dim);
+  font-style: italic;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ====================
+   Items List
+   ==================== */
+.rifts .items-list {
+  display: grid;
+  gap: 8px;
+}
+
+.rifts .item-card {
+  background: var(--rifts-card-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rifts .item-card.weapon-item { border-left: 4px solid var(--rifts-accent); }
+.rifts .item-card.armor-item { border-left: 4px solid var(--rifts-mdc-color); }
+.rifts .item-card.spell-item { border-left: 4px solid var(--rifts-ppe-color); }
+.rifts .item-card.psychic-item { border-left: 4px solid var(--rifts-isp-color); }
+.rifts .item-card.skill-item { border-left: 4px solid var(--rifts-sdc-color); }
+.rifts .item-card.equipment-item { border-left: 4px solid var(--rifts-text-dim); }
+.rifts .item-card.magic-item { border-left: 4px solid var(--rifts-critical); }
+
+.rifts .item-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rifts .item-name {
+  font-weight: 600;
+  color: var(--rifts-text);
+}
+
+.rifts .item-type,
+.rifts .item-category,
+.rifts .item-level,
+.rifts .item-quantity,
+.rifts .item-charges {
+  font-size: 0.8rem;
+  color: var(--rifts-text-dim);
+  background: var(--rifts-input-bg);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.rifts .item-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--rifts-text-dim);
+}
+
+/* ====================
+   Character Info
+   ==================== */
+.rifts .char-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.rifts .char-info-field {
+  background: var(--rifts-card-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.rifts .char-info-field label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--rifts-text-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* ====================
+   Item Sheet
+   ==================== */
+.rifts .item-basic-info {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.rifts .info-field {
+  background: var(--rifts-card-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.rifts .info-field label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--rifts-text-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* ====================
+   Stats Grids (Item Sheet)
+   ==================== */
+.rifts .weapon-stats-grid,
+.rifts .armor-stats-grid,
+.rifts .spell-stats-grid,
+.rifts .power-stats-grid,
+.rifts .skill-stats-grid,
+.rifts .equipment-stats-grid,
+.rifts .magic-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.rifts .stat-field {
+  background: var(--rifts-card-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.rifts .stat-field label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--rifts-text-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* ====================
+   Inputs
+   ==================== */
+.rifts input[type="text"],
+.rifts input[type="number"],
+.rifts select,
+.rifts textarea {
+  background: var(--rifts-input-bg);
+  border: 1px solid var(--rifts-border);
+  border-radius: 4px;
+  color: var(--rifts-text);
+  padding: 8px 12px;
+  font-family: var(--rifts-font);
+  font-size: 0.9rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.rifts input[type="text"]:focus,
+.rifts input[type="number"]:focus,
+.rifts select:focus,
+.rifts textarea:focus {
+  outline: none;
+  border-color: var(--rifts-accent);
+}
+
+.rifts select {
+  cursor: pointer;
+}
+
+.rifts select option {
+  background: var(--rifts-primary);
+  color: var(--rifts-text);
+}
+
+.rifts textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ====================
+   Buttons
+   ==================== */
+.rifts .roll-button {
+  background: var(--rifts-accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 12px;
+}
+
+.rifts .roll-button:hover {
+  background: var(--rifts-accent-hover);
+}
+
+.rifts .roll-button:active {
+  transform: scale(0.98);
+}
+
+/* ====================
+   Chat Roll Results
+   ==================== */
+.rifts-roll-result {
+  background: var(--rifts-primary);
+  border: 2px solid var(--rifts-border);
+  border-radius: 8px;
+  padding: 16px;
+  color: var(--rifts-text);
+}
+
+.rifts-roll-result h4 {
+  color: var(--rifts-accent);
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rifts-roll-result p {
+  margin: 4px 0;
+  color: var(--rifts-text);
+}
+
+.rifts-roll-result.success {
+  border-color: var(--rifts-success);
+}
+
+.rifts-roll-result.fail {
+  border-color: var(--rifts-fail);
+}
+
+.rifts-roll-result .critical {
+  color: var(--rifts-critical);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: 8px;
+}
+
+.rifts-roll-result.spell {
+  border-color: var(--rifts-ppe-color);
+}
+
+.rifts-roll-result.psychic {
+  border-color: var(--rifts-isp-color);
+}
+
+.rifts-roll-result.damage {
+  border-color: var(--rifts-accent);
+}
+
+/* ====================
+   Scrollbar
+   ==================== */
+.rifts .sheet-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.rifts .sheet-body::-webkit-scrollbar-track {
+  background: var(--rifts-primary);
+}
+
+.rifts .sheet-body::-webkit-scrollbar-thumb {
+  background: var(--rifts-border);
+  border-radius: 4px;
+}
+
+.rifts .sheet-body::-webkit-scrollbar-thumb:hover {
+  background: var(--rifts-accent);
+}
+
+/* ====================
+   Responsive
+   ==================== */
+@media (max-width: 768px) {
+  .rifts .attributes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rifts .checks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rifts .h2h-grid,
+  .rifts .magic-grid,
+  .rifts .psionics-grid {
+    grid-template-columns: 1fr;
+  }
+}

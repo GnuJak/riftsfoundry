@@ -1,0 +1,96 @@
+<!-- Rifts Roll Template -->
+<div class="rifts-roll" data-roll-type="{{rollType}}">
+  <header class="roll-header">
+    <h3>{{actorName}} - {{name}}</h3>
+    {{#if flavor}}<p class="flavor">{{flavor}}</p>{{/if}}
+  </header>
+
+  <div class="roll-body">
+    {{#if (eq rollType "attribute")}}
+    <div class="attribute-roll">
+      <div class="result {{#if success}}success{{else}}fail{{/if}}">
+        <span class="label">{{attributeName}}</span>
+        <span class="value">{{roll}}</span>
+        <span class="vs">vs</span>
+        <span class="threshold">{{threshold}}</span>
+        <span class="outcome">{{outcome}}</span>
+      </div>
+      {{#if critical}}
+      <div class="critical-banner">CRITICAL SUCCESS!</div>
+      {{/if}}
+    </div>
+    {{/if}}
+
+    {{#if (eq rollType "combat")}}
+    <div class="combat-roll">
+      <div class="result {{#if hit}}success{{else}}fail{{/if}}">
+        <span class="label">Strike</span>
+        <span class="value">{{roll}}</span>
+        <span class="vs">vs</span>
+        <span class="threshold">18</span>
+        <span class="outcome">{{#if hit}}Hit!{{else}}Miss{{/if}}</span>
+      </div>
+      {{#if critical}}
+      <div class="critical-banner">CRITICAL HIT!</div>
+      {{/if}}
+      {{#if damage}}
+      <div class="damage-result">
+        <span class="label">Damage</span>
+        <span class="value">{{damage}}</span>
+        <span class="type">{{damageType}}</span>
+      </div>
+      {{/if}}
+    </div>
+    {{/if}}
+
+    {{#if (eq rollType "skill")}}
+    <div class="skill-roll">
+      <div class="result {{#if success}}success{{else}}fail{{/if}}">
+        <span class="label">{{skillName}}</span>
+        <span class="value">{{roll}}</span>
+        <span class="vs">vs</span>
+        <span class="threshold">{{threshold}}</span>
+        <span class="outcome">{{outcome}}</span>
+      </div>
+    </div>
+    {{/if}}
+
+    {{#if (eq rollType "save")}}
+    <div class="save-roll">
+      <div class="result {{#if success}}success{{else}}fail{{/if}}">
+        <span class="label">{{saveName}}</span>
+        <span class="value">{{roll}}</span>
+        <span class="vs">vs</span>
+        <span class="threshold">{{threshold}}</span>
+        <span class="outcome">{{outcome}}</span>
+      </div>
+    </div>
+    {{/if}}
+
+    {{#if (eq rollType "spell")}}
+    <div class="spell-roll">
+      <div class="spell-info">
+        <p><strong>School:</strong> {{school}}</p>
+        <p><strong>Level:</strong> {{level}}</p>
+        <p><strong>P.P.E. Cost:</strong> {{ppeCost}}</p>
+        <p><strong>Duration:</strong> {{duration}}</p>
+        <p><strong>Range:</strong> {{range}}</p>
+        <p><strong>Area:</strong> {{areaOfEffect}}</p>
+      </div>
+    </div>
+    {{/if}}
+
+    {{#if (eq rollType "psychic")}}
+    <div class="psychic-roll">
+      <div class="power-info">
+        <p><strong>School:</strong> {{school}}</p>
+        <p><strong>Level:</strong> {{level}}</p>
+        <p><strong>I.S.P. Cost:</strong> {{ispCost}}</p>
+        <p><strong>Duration:</strong> {{duration}}</p>
+        <p><strong>Range:</strong> {{range}}</p>
+        <p><strong>Area:</strong> {{areaOfEffect}}</p>
+      </div>
+    </div>
+    {{/if}}
+  </div>
+</div>

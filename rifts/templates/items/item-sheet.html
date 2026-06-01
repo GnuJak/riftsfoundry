@@ -1,0 +1,303 @@
+<!-- Rifts Item Sheet Template -->
+<section class="sheet-tabs tabs item-tabs" data-group="item-primary">
+  <a class="item" data-tab="description">Description</a>
+  {{#eq system.type "weapon"}}<a class="item" data-tab="weapon">Weapon Stats</a>{{/eq}}
+  {{#eq system.type "armor"}}<a class="item" data-tab="armor">Armor Stats</a>{{/eq}}
+  {{#eq system.type "spell"}}<a class="item" data-tab="spell">Spell Stats</a>{{/eq}}
+  {{#eq system.type "psychicpower"}}<a class="item" data-tab="psychicpower">Power Stats</a>{{/eq}}
+  {{#eq system.type "skill"}}<a class="item" data-tab="skill">Skill Stats</a>{{/eq}}
+  {{#eq system.type "equipment"}}<a class="item" data-tab="equipment">Equipment</a>{{/eq}}
+  {{#eq system.type "magicitem"}}<a class="item" data-tab="magicitem">Magic Item</a>{{/eq}}
+</section>
+
+<div class="sheet-body">
+  <!-- Description Tab -->
+  <div class="tab description" data-tab="description">
+    <div class="section-header">Item Details</div>
+    <div class="item-basic-info">
+      <div class="info-field">
+        <label>Name</label>
+        <input type="text" name="name" value="{{item.name}}" placeholder="Item Name" />
+      </div>
+      <div class="info-field">
+        <label>Type</label>
+        <select name="system.type">
+          <option value="weapon" {{#eq system.type "weapon"}}selected{{/eq}}>Weapon</option>
+          <option value="armor" {{#eq system.type "armor"}}selected{{/eq}}>Armor</option>
+          <option value="spell" {{#eq system.type "spell"}}selected{{/eq}}>Spell</option>
+          <option value="psychicpower" {{#eq system.type "psychicpower"}}selected{{/eq}}>Psychic Power</option>
+          <option value="skill" {{#eq system.type "skill"}}selected{{/eq}}>Skill</option>
+          <option value="occ" {{#eq system.type "occ"}}selected{{/eq}}>OCC</option>
+          <option value="equipment" {{#eq system.type "equipment"}}selected{{/eq}}>Equipment</option>
+          <option value="magicitem" {{#eq system.type "magicitem"}}selected{{/eq}}>Magic Item</option>
+        </select>
+      </div>
+    </div>
+    <div class="section-header">Description</div>
+    <textarea name="system.description" placeholder="Item description...">{{system.description}}</textarea>
+  </div>
+
+  <!-- Weapon Tab -->
+  <div class="tab weapon" data-tab="weapon">
+    <div class="section-header">Weapon Statistics</div>
+    <div class="weapon-stats-grid">
+      <div class="stat-field">
+        <label>Type</label>
+        <select name="system.weapon.type">
+          <option value="melee" {{#eq system.weapon.type "melee"}}selected{{/eq}}>Melee</option>
+          <option value="ranged" {{#eq system.weapon.type "ranged"}}selected{{/eq}}>Ranged</option>
+          <option value="thrown" {{#eq system.weapon.type "thrown"}}selected{{/eq}}>Thrown</option>
+          <option value="energy" {{#eq system.weapon.type "energy"}}selected{{/eq}}>Energy Weapon</option>
+        </select>
+      </div>
+      <div class="stat-field">
+        <label>Damage</label>
+        <input type="text" name="system.weapon.damage" value="{{system.weapon.damage}}" placeholder="1d6" />
+      </div>
+      <div class="stat-field">
+        <label>Damage Type</label>
+        <select name="system.weapon.damageType">
+          <option value="sdc" {{#eq system.weapon.damageType "sdc"}}selected{{/eq}}>S.D.C.</option>
+          <option value="hp" {{#eq system.weapon.damageType "hp"}}selected{{/eq}}>Hit Points</option>
+          <option value="mdc" {{#eq system.weapon.damageType "mdc"}}selected{{/eq}}>M.D.C.</option>
+        </select>
+      </div>
+      <div class="stat-field">
+        <label>Strike Bonus</label>
+        <input type="number" name="system.weapon.strikeBonus" value="{{system.weapon.strikeBonus}}" />
+      </div>
+      <div class="stat-field">
+        <label>Parry Bonus</label>
+        <input type="number" name="system.weapon.parryBonus" value="{{system.weapon.parryBonus}}" />
+      </div>
+      <div class="stat-field">
+        <label>Range</label>
+        <input type="text" name="system.weapon.range" value="{{system.weapon.range}}" placeholder="300/600/900" />
+      </div>
+      <div class="stat-field">
+        <label>Range Increment</label>
+        <input type="text" name="system.weapon.rangeIncrement" value="{{system.weapon.rangeIncrement}}" placeholder="100" />
+      </div>
+      <div class="stat-field">
+        <label>Weight (lbs)</label>
+        <input type="number" name="system.weapon.weight" value="{{system.weapon.weight}}" min="0" decimals="1" />
+      </div>
+      <div class="stat-field">
+        <label>Ammo Type</label>
+        <input type="text" name="system.weapon.ammoType" value="{{system.weapon.ammoType}}" placeholder=".45 cal" />
+      </div>
+      <div class="stat-field">
+        <label>Rate of Fire</label>
+        <input type="text" name="system.weapon.rateOfFire" value="{{system.weapon.rateOfFire}}" placeholder="3" />
+      </div>
+      <div class="stat-field">
+        <label>Critical Threshold</label>
+        <input type="number" name="system.weapon.criticalThreshold" value="{{system.weapon.criticalThreshold}}" min="1" max="20" />
+      </div>
+    </div>
+    <button class="roll-weapon-attack roll-button">Roll Attack</button>
+  </div>
+
+  <!-- Armor Tab -->
+  <div class="tab armor" data-tab="armor">
+    <div class="section-header">Armor Statistics</div>
+    <div class="armor-stats-grid">
+      <div class="stat-field">
+        <label>Type</label>
+        <select name="system.armor.type">
+          <option value="none" {{#eq system.armor.type "none"}}selected{{/eq}}>None</option>
+          <option value="light" {{#eq system.armor.type "light"}}selected{{/eq}}>Light Armor</option>
+          <option value="medium" {{#eq system.armor.type "medium"}}selected{{/eq}}>Medium Armor</option>
+          <option value="heavy" {{#eq system.armor.type "heavy"}}selected{{/eq}}>Heavy Armor</option>
+          <option value="powerArmor" {{#eq system.armor.type "powerArmor"}}selected{{/eq}}>Power Armor</option>
+          <option value="glitterBoy" {{#eq system.armor.type "glitterBoy"}}selected{{/eq}}>Glitter Boy</option>
+        </select>
+      </div>
+      <div class="stat-field">
+        <label>S.D.C.</label>
+        <input type="number" name="system.armor.sdc" value="{{system.armor.sdc}}" min="0" />
+      </div>
+      <div class="stat-field">
+        <label>M.D.C.</label>
+        <input type="number" name="system.armor.mdc" value="{{system.armor.mdc}}" min="0" />
+      </div>
+      <div class="stat-field">
+        <label>Penalty to Dodge</label>
+        <input type="number" name="system.armor.penaltyToDodge" value="{{system.armor.penaltyToDodge}}" />
+      </div>
+      <div class="stat-field">
+        <label>Penalty to Parry</label>
+        <input type="number" name="system.armor.penaltyToParry" value="{{system.armor.penaltyToParry}}" />
+      </div>
+      <div class="stat-field">
+        <label>Penalty to Strike</label>
+        <input type="number" name="system.armor.penaltyToStrike" value="{{system.armor.penaltyToStrike}}" />
+      </div>
+      <div class="stat-field">
+        <label>Penalty to Speed</label>
+        <input type="number" name="system.armor.penaltyToSpeed" value="{{system.armor.penaltyToSpeed}}" />
+      </div>
+      <div class="stat-field">
+        <label>Weight (lbs)</label>
+        <input type="number" name="system.armor.weight" value="{{system.armor.weight}}" min="0" decimals="1" />
+      </div>
+      <div class="stat-field">
+        <label>Coverage</label>
+        <input type="text" name="system.armor.coverage" value="{{system.armor.coverage}}" placeholder="Full body" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Spell Tab -->
+  <div class="tab spell" data-tab="spell">
+    <div class="section-header">Spell Statistics</div>
+    <div class="spell-stats-grid">
+      <div class="stat-field">
+        <label>School</label>
+        <input type="text" name="system.spell.school" value="{{system.spell.school}}" placeholder="Healing" />
+      </div>
+      <div class="stat-field">
+        <label>Level</label>
+        <input type="number" name="system.spell.level" value="{{system.spell.level}}" min="0" />
+      </div>
+      <div class="stat-field">
+        <label>P.P.E. Cost</label>
+        <input type="number" name="system.spell.ppeCost" value="{{system.spell.ppeCost}}" min="0" />
+      </div>
+      <div class="stat-field">
+        <label>Duration</label>
+        <input type="text" name="system.spell.duration" value="{{system.spell.duration}}" placeholder="10 minutes" />
+      </div>
+      <div class="stat-field">
+        <label>Range</label>
+        <input type="text" name="system.spell.range" value="{{system.spell.range}}" placeholder="Touch" />
+      </div>
+      <div class="stat-field">
+        <label>Area of Effect</label>
+        <input type="text" name="system.spell.areaOfEffect" value="{{system.spell.areaOfEffect}}" placeholder="Single target" />
+      </div>
+      <div class="stat-field">
+        <label>Save DC</label>
+        <input type="number" name="system.spell.saveDc" value="{{system.spell.saveDc}}" min="0" />
+      </div>
+      <div class="stat-field">
+        <label>Slots Used</label>
+        <input type="number" name="system.spell.slotsUsed" value="{{system.spell.slotsUsed}}" min="1" />
+      </div>
+    </div>
+    <button class="roll-spell roll-button">Cast Spell</button>
+  </div>
+
+  <!-- Psychic Power Tab -->
+  <div class="tab psychicpower" data-tab="psychicpower">
+    <div class="section-header">Psychic Power Statistics</div>
+    <div class="power-stats-grid">
+      <div class="stat-field">
+        <label>School</label>
+        <input type="text" name="system.psychicpower.school" value="{{system.psychicpower.school}}" placeholder="Telepathy" />
+      </div>
+      <div class="stat-field">
+        <label>Level</label>
+        <input type="number" name="system.psychicpower.level" value="{{system.psychicpower.level}}" min="0" />
+      </div>
+      <div class="stat-field">
+        <label>I.S.P. Cost</label>
+        <input type="number" name="system.psychicpower.ispCost" value="{{system.psychicpower.ispCost}}" min="0" />
+      </div>
+      <div class="stat-field">
+        <label>Duration</label>
+        <input type="text" name="system.psychicpower.duration" value="{{system.psychicpower.duration}}" placeholder="10 minutes" />
+      </div>
+      <div class="stat-field">
+        <label>Range</label>
+        <input type="text" name="system.psychicpower.range" value="{{system.psychicpower.range}}" placeholder="Touch" />
+      </div>
+      <div class="stat-field">
+        <label>Area of Effect</label>
+        <input type="text" name="system.psychicpower.areaOfEffect" value="{{system.psychicpower.areaOfEffect}}" placeholder="Single target" />
+      </div>
+    </div>
+    <button class="roll-psychic-power roll-button">Use Power</button>
+  </div>
+
+  <!-- Skill Tab -->
+  <div class="tab skill" data-tab="skill">
+    <div class="section-header">Skill Statistics</div>
+    <div class="skill-stats-grid">
+      <div class="stat-field">
+        <label>Category</label>
+        <select name="system.skill.category">
+          <option value="physical" {{#eq system.skill.category "physical"}}selected{{/eq}}>Physical Skill</option>
+          <option value="mental" {{#eq system.skill.category "mental"}}selected{{/eq}}>Mental Skill</option>
+          <option value="occ" {{#eq system.skill.category "occ"}}selected{{/eq}}>OCC Skill</option>
+          <option value="secondary" {{#eq system.skill.category "secondary"}}selected{{/eq}}>Secondary Skill</option>
+        </select>
+      </div>
+      <div class="stat-field">
+        <label>Percentage</label>
+        <input type="number" name="system.skill.percentage" value="{{system.skill.percentage}}" min="0" max="100" />
+      </div>
+      <div class="stat-field">
+        <label>Attribute</label>
+        <select name="system.skill.attribute">
+          <option value="iq" {{#eq system.skill.attribute "iq"}}selected{{/eq}}>I.Q.</option>
+          <option value="me" {{#eq system.skill.attribute "me"}}selected{{/eq}}>M.E.</option>
+          <option value="ma" {{#eq system.skill.attribute "ma"}}selected{{/eq}}>M.A.</option>
+          <option value="ps" {{#eq system.skill.attribute "ps"}}selected{{/eq}}>P.S.</option>
+          <option value="pp" {{#eq system.skill.attribute "pp"}}selected{{/eq}}>P.P.</option>
+          <option value="pe" {{#eq system.skill.attribute "pe"}}selected{{/eq}}>P.E.</option>
+          <option value="pb" {{#eq system.skill.attribute "pb"}}selected{{/eq}}>P.B.</option>
+        </select>
+      </div>
+      <div class="stat-field">
+        <label>Bonus to Attribute</label>
+        <input type="number" name="system.skill.bonusToAttribute" value="{{system.skill.bonusToAttribute}}" />
+      </div>
+    </div>
+    <button class="roll-skill roll-button">Roll Skill</button>
+  </div>
+
+  <!-- Equipment Tab -->
+  <div class="tab equipment" data-tab="equipment">
+    <div class="section-header">Equipment Details</div>
+    <div class="equipment-stats-grid">
+      <div class="stat-field">
+        <label>Quantity</label>
+        <input type="number" name="system.equipment.quantity" value="{{system.equipment.quantity}}" min="1" />
+      </div>
+      <div class="stat-field">
+        <label>Weight (lbs)</label>
+        <input type="number" name="system.equipment.weight" value="{{system.equipment.weight}}" min="0" decimals="1" />
+      </div>
+      <div class="stat-field">
+        <label>Cost</label>
+        <input type="text" name="system.equipment.cost" value="{{system.equipment.cost}}" placeholder="$50" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Magic Item Tab -->
+  <div class="tab magicitem" data-tab="magicitem">
+    <div class="section-header">Magic Item Details</div>
+    <div class="magic-stats-grid">
+      <div class="stat-field">
+        <label>Charges</label>
+        <input type="number" name="system.magicitem.charges" value="{{system.magicitem.charges}}" min="0" />
+      </div>
+      <div class="stat-field">
+        <label>Max Charges</label>
+        <input type="number" name="system.magicitem.chargesMax" value="{{system.magicitem.chargesMax}}" min="0" />
+      </div>
+      <div class="stat-field checkbox">
+        <label>
+          <input type="checkbox" name="system.magicitem.attunement" {{#if system.magicitem.attunement}}checked{{/if}} />
+          Requires Attunement
+        </label>
+      </div>
+      <div class="stat-field">
+        <label>Special Abilities</label>
+        <textarea name="system.magicitem.specialAbilities" placeholder="Special abilities...">{{system.magicitem.specialAbilities}}</textarea>
+      </div>
+    </div>
+  </div>
+</div>
